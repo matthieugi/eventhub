@@ -1,0 +1,22 @@
+# Azure Developer CLI
+.azure/
+.env
+
+# Bicep
+*.bicep.json
+
+# Python
+*.pyc
+__pycache__/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

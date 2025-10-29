@@ -1,0 +1,24 @@
+<policies>
+    <inbound>
+        <log-to-eventhub logger-id="hub-eventhub-logger" partition-id="0">
+            @{
+                return new JObject(
+                    new JProperty("EventTime", DateTime.UtcNow.ToString()),
+                    new JProperty("ServiceName", context.Deployment.ServiceName),
+                    new JProperty("RequestId", context.RequestId),
+                    new JProperty("RequestIp", context.Request.IpAddress),
+                    new JProperty("OperationName", context.Operation.Name)
+                ).ToString();
+            }
+        </log-to-eventhub>
+        <return-response>
+            <set-status code="200" reason="" />
+        </return-response>
+    </inbound>
+    <backend>
+    </backend>
+    <outbound>
+    </outbound>
+    <on-error>
+    </on-error>
+</policies>

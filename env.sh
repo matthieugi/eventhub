@@ -1,0 +1,2 @@
+export EVENT_HUB_HOSTNAME=eventhubnamespacename.servicebus.windows.net
+export EVENT_HUB_NAME=eventhubname
